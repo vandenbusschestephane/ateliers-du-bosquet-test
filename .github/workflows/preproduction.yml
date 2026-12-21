@@ -1,0 +1,55 @@
+name: Déployer la préproduction
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-preproduction
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Préparer une copie de test
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import os, re, shutil
+
+          source = Path.cwd()
+          target = Path(os.environ["RUNNER_TEMP"]) / "bosquet-preproduction"
+          shutil.copytree(source, target, ignore=shutil.ignore_patterns(".git", ".github", "CNAME"))
+          (target / ".nojekyll").touch()
+          notice = '<aside role="note" style="box-sizing:border-box;padding:10px 16px;background:#ffe8a3;color:#19392c;font:700 14px/1.35 system-ui,sans-serif;text-align:center;">PRÉPRODUCTION — Site de test. Ne pas effectuer de réservation, de paiement ni envoyer de formulaire réel.</aside>'
+          for page in target.rglob("*.html"):
+              html = page.read_text(encoding="utf-8")
+              html = re.sub(r'<meta\b[^>]*\bname\s*=\s*["\']robots["\'][^>]*>', "", html, flags=re.I)
+              html = re.sub(r'(<head\b[^>]*>)', r'\1\n<meta name="robots" content="noindex, nofollow, noarchive">', html, count=1, flags=re.I)
+              html = re.sub(r'(<body\b[^>]*>)', lambda m: m.group(1) + "\n" + notice, html, count=1, flags=re.I)
+              page.write_text(html, encoding="utf-8")
+          # Ne pas bloquer l'exploration : les robots doivent pouvoir lire noindex.
+          (target / "robots.txt").write_text("User-agent: *\nAllow: /\n", encoding="utf-8")
+          PY
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/bosquet-preproduction
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Déployer uniquement la copie de test
+        id: deployment
+        uses: actions/deploy-pages@v4
