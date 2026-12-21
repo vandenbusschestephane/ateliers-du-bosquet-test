@@ -1,0 +1,61 @@
+/* Adaptations réservées à la page des ressources Carnet Café. */
+body.carnet-resources { background:var(--carnet-paper,#fbf6ec); }
+.carnet-resources .resources-top {
+  position:static; width:min(940px,calc(100% - 32px)); padding:16px 0;
+  display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center;
+  gap:10px; min-height:0; border-bottom:1px solid var(--line); background:transparent;
+}
+.carnet-resources .resources-brand {
+  font:500 1.25rem/1.2 Georgia,serif; color:var(--forest); text-decoration:none;
+}
+.carnet-resources .resources-top .button { font-size:.9rem; padding:9px 14px; min-height:44px; }
+.carnet-resources .resources-main { width:min(940px,calc(100% - 32px)); margin:auto; overflow:visible; }
+.carnet-resources .resources-main > section { width:100%; padding:0; margin:0; }
+.carnet-resources .resource-intro { padding:30px 0 22px; }
+.carnet-resources h1 { margin:8px 0 12px; font:500 clamp(2.2rem,4.6vw,3.8rem)/1.08 Georgia,serif; letter-spacing:-.04em; }
+.carnet-resources .resource-intro > p:not(.eyebrow) { margin:0; max-width:42rem; color:#405049; }
+.carnet-resources .resource-notice { margin:18px 0 0; padding:12px 16px; border-left:4px solid var(--carnet-yellow,#edc85d); background:#fff8df; border-radius:0 12px 12px 0; }
+.carnet-resources .resource-notice p { margin:0; color:var(--ink); }
+.carnet-resources .notebook-title { font-size:clamp(1.7rem,3vw,2.4rem); margin:0 0 6px; }
+.carnet-resources .notebook-instruction { margin:0 0 16px; color:var(--muted); }
+.carnet-resources .notebook-pages { display:grid; gap:16px; margin:0; padding:0; list-style:none; }
+.carnet-resources .notebook-page { margin:0; min-width:0; }
+.carnet-resources .notebook-page figure { margin:0; }
+.carnet-resources .notebook-page a {
+  display:block; position:relative; border:1px solid var(--line); border-radius:4px 18px 4px 18px; overflow:hidden;
+  box-shadow:0 5px 16px rgba(32,49,41,.08); background:#fff; cursor:zoom-in;
+}
+.carnet-resources .notebook-page img { display:block; width:100%; height:auto; }
+.carnet-resources .notebook-page:first-child { width:min(100%,400px); justify-self:center; }
+.carnet-resources .notebook-page figcaption { margin:5px 4px 0; color:var(--ink); font-size:.95rem; line-height:1.35; }
+.carnet-resources .notebook-zoom {
+  display:grid; place-items:center; position:absolute; right:8px; bottom:8px;
+  min-width:36px; min-height:36px; border-radius:50%; background:rgba(255,253,247,.95); color:var(--forest-deep); font:700 1.4rem/1 system-ui,sans-serif;
+}
+.carnet-resources .resource-actions { margin:24px 0 30px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+.carnet-resources .resources-footer { width:min(940px,calc(100% - 32px)); margin:auto; padding:16px 0 24px; border-top:1px solid var(--line); color:var(--muted); font-size:.85rem; display:flex; flex-wrap:wrap; gap:6px 16px; justify-content:space-between; }
+.carnet-resources .resources-footer p { margin:0; }
+.carnet-resources .notebook-dialog { width:min(1100px,calc(100% - 16px)); max-width:none; max-height:calc(100dvh - 16px); padding:12px; border:0; border-radius:14px; background:var(--paper); color:var(--ink); margin:auto; overflow:auto; }
+.carnet-resources .notebook-dialog::backdrop { background:rgba(15,26,22,.86); }
+.carnet-resources .notebook-dialog .dialog-top { display:flex; gap:10px; align-items:center; justify-content:space-between; margin-bottom:8px; }
+.carnet-resources .notebook-dialog h2 { margin:0; font:600 1rem/1.3 system-ui,sans-serif; letter-spacing:0; }
+.carnet-resources .notebook-dialog button { min-width:44px; min-height:44px; padding:7px 12px; border:1px solid var(--line); border-radius:999px; background:white; color:var(--forest-deep); font:600 .9rem/1.2 system-ui,sans-serif; cursor:pointer; }
+.carnet-resources .notebook-dialog button:disabled { opacity:.4; cursor:default; }
+.carnet-resources .notebook-dialog img { display:block; width:100%; height:auto; max-height:calc(100dvh - 155px); object-fit:contain; background:#fff; }
+.carnet-resources .dialog-controls { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px; margin-top:8px; }
+.carnet-resources .dialog-controls a { color:var(--forest); font-size:.9rem; font-weight:650; }
+.carnet-resources:has(.notebook-dialog[open]) { overflow:hidden; }
+@media(max-width:700px) {
+  .carnet-resources .resources-top { padding:10px 0; gap:6px; }
+  .carnet-resources .resources-brand { font-size:1.05rem; }
+  .carnet-resources .resources-top .button { font-size:.8rem; min-height:40px; padding:7px 10px; }
+  .carnet-resources .resource-intro { padding:18px 0 16px; }
+  .carnet-resources .resource-notice { margin-top:12px; padding:9px 12px; }
+  .carnet-resources .resources-main .resource-notice p { font-size:14px; line-height:1.4; }
+  .carnet-resources .resources-main .notebook-title { font-size:25px; }
+  .carnet-resources .resources-main .notebook-instruction { font-size:14px; margin-bottom:12px; }
+  .carnet-resources .notebook-pages { gap:14px; }
+  .carnet-resources .notebook-page:first-child { width:min(75%,280px); }
+  .carnet-resources .notebook-page figcaption { font-size:14px; }
+  .carnet-resources .resource-actions { margin:22px 0; }
+}
