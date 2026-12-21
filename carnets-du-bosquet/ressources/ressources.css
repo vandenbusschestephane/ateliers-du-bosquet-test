@@ -59,3 +59,23 @@ body.carnet-resources { background:var(--carnet-paper,#fbf6ec); }
   .carnet-resources .notebook-page figcaption { font-size:14px; }
   .carnet-resources .resource-actions { margin:22px 0; }
 }
+
+/* Lisibilité des photos et ressources complémentaires, sans modifier les originaux. */
+.carnet-resources .notebook-page img,
+.carnet-resources .notebook-dialog img { filter:brightness(1.22) contrast(1.08); }
+.carnet-resources .resource-notice { display:flex; align-items:center; gap:12px; }
+.carnet-resources .works-icon { display:block; flex:0 0 64px; width:64px; overflow:hidden; }
+.carnet-resources .works-icon img { display:block; width:76px; height:auto; max-width:none; transform:translateX(-12px); mix-blend-mode:multiply; }
+.carnet-resources .resource-notice strong { display:block; color:var(--forest-deep); font-size:1rem; }
+.carnet-resources .resource-fg { margin-top:12px; padding:14px 16px; border:1px solid var(--line); background:#dff2f0; border-radius:12px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px 18px; }
+.carnet-resources .resource-fg h2 { font:600 1.1rem/1.3 Georgia,serif; margin:0 0 4px; letter-spacing:0; }
+.carnet-resources .resource-fg p { margin:0; font-size:.94rem; color:#405049; }
+.carnet-resources .resource-fg .button { font-size:.9rem; min-height:44px; padding:8px 15px; }
+@media(max-width:700px) {
+  .carnet-resources .resource-notice { gap:8px; }
+  .carnet-resources .works-icon { flex-basis:50px; width:50px; }
+  .carnet-resources .works-icon img { width:60px; transform:translateX(-10px); }
+  .carnet-resources .resources-main .resource-fg h2 { font-size:19px; margin:0 0 4px; }
+  .carnet-resources .resources-main .resource-fg p { font-size:14px; line-height:1.4; }
+  .carnet-resources .resource-fg { padding:12px; }
+}
